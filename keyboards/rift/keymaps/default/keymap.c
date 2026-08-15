@@ -27,6 +27,7 @@ enum rift_layers {
     _SYM,
     _FUN,
     _BUTTON,
+    _GAME,
 };
 #define L_SYM       LT(_SYM,   KC_TAB)
 #define L_NUM       LT(_NUM,   KC_SPC)
@@ -44,8 +45,9 @@ enum rift_layers {
 
 // Sym Layer Key Def
 #define SKC_MINUS   LSFT(KC_MINUS)
-#define SKC_PLUS    LSFT(KC_PLUS)
-#define SKC_GRAVE   LSFT(KC_PLUS)
+#define SKC_PLUS    KC_EQUAL
+#define SKC_GRAVE   LSFT(KC_GRAVE)
+#define CKC_BSPC    LCTL(KC_BSPC)
 
 #define L_CURLY     LSFT(KC_LEFT_BRACKET)
 #define R_CURLY     LSFT(KC_RIGHT_BRACKET)
@@ -54,7 +56,7 @@ enum rift_layers {
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 [_BASE] = LAYOUT(
-_______  ,_______   ,_______   ,_______   ,_______   ,_______   ,        _______   ,_______   ,_______   ,_______   ,_______   ,_______   ,
+_______  ,_______   ,_______   ,_______   ,_______   ,_______   ,        _______   ,_______   ,_______   ,_______   ,_______   ,TG(_GAME) ,
 _______  ,KC_Q      ,KC_W      ,KC_E      ,KC_R      ,KC_T      ,        KC_Y      ,KC_U      ,KC_I      ,KC_O      ,KC_P      ,_______   ,
 _______  ,HRM_A     ,HRM_S     ,HRM_D     ,HRM_F     ,KC_G      ,        KC_H      ,HRM_J     ,HRM_K     ,HRM_L     ,HRM_SCLN  ,KC_QUOT   ,
 _______  ,KC_Z      ,KC_X      ,KC_C      ,KC_V      ,KC_B      ,LRB,RRB,KC_N      ,KC_M      ,KC_COMM   ,KC_DOT    ,KC_SLSH   ,_______   ,
@@ -83,24 +85,24 @@ _______  ,_______   ,_______   ,KC_MSTP   ,_______   ,_______   ,LRB,RRB,_______
 ),
 [_NUM] = LAYOUT(
 _______  ,_______   ,_______   ,_______   ,_______   ,_______   ,        _______   ,_______   ,_______   ,_______   ,_______   ,_______   ,
-_______  ,_______   ,_______   ,_______   ,_______   ,_______   ,        KC_Y      ,KC_7      ,KC_8      ,KC_9      ,KC_MINUS  ,_______   ,
-_______  ,KC_LALT   ,KC_LGUI   ,KC_LCTL   ,KC_LSFT   ,_______   ,        KC_H      ,KC_4      ,KC_5      ,KC_6      ,KC_PLUS   ,_______   ,
-_______  ,_______   ,_______   ,_______   ,_______   ,_______   ,LRB,RRB,KC_N      ,KC_1      ,KC_2      ,KC_3      ,KC_GRAVE  ,_______   ,
-          _______   ,_______   ,_______   ,_______   ,_______   ,        KC_MINUS  ,KC_0      ,_______   ,_______   ,_______
+_______  ,_______   ,_______   ,_______   ,_______   ,_______   ,        KC_BSLS   ,KC_7      ,KC_8      ,KC_9      ,KC_MINUS  ,_______   ,
+_______  ,KC_LALT   ,KC_LGUI   ,KC_LCTL   ,KC_LSFT   ,_______   ,        SKC_PLUS  ,KC_4      ,KC_5      ,KC_6      ,KC_PLUS   ,_______   ,
+_______  ,_______   ,_______   ,_______   ,_______   ,_______   ,LRB,RRB,KC_PIPE   ,KC_1      ,KC_2      ,KC_3      ,KC_GRAVE  ,_______   ,
+          _______   ,_______   ,_______   ,_______   ,_______   ,        KC_MINUS  ,KC_0      ,KC_DOT    ,_______   ,_______
 ),
 [_SYM] = LAYOUT(
 _______  ,_______   ,_______   ,_______   ,_______   ,_______   ,        _______   ,_______   ,_______   ,_______   ,_______   ,_______   ,
 _______  ,_______   ,_______   ,_______   ,_______   ,_______   ,        LSFT(KC_6),LSFT(KC_7),L_BRACKET ,R_BRACKET ,LSFT(KC_3),_______   ,
 _______  ,KC_LALT   ,KC_LGUI   ,KC_LCTL   ,KC_LSFT   ,_______   ,        LSFT(KC_8),LSFT(KC_4),LSFT(KC_9),LSFT(KC_0),LSFT(KC_2),_______   ,
 _______  ,_______   ,_______   ,_______   ,_______   ,_______   ,LRB,RRB,LSFT(KC_5),LSFT(KC_1),L_CURLY   ,R_CURLY   ,SKC_GRAVE ,_______   ,
-          _______   ,_______   ,_______   ,_______   ,_______   ,        SKC_MINUS ,LSFT(KC_0),_______   ,_______   ,_______
+          _______   ,_______   ,_______   ,_______   ,_______   ,        SKC_MINUS ,CW_TOGG   ,CKC_BSPC  ,_______   ,_______
 ),
 [_FUN] = LAYOUT(
 _______  ,_______   ,_______   ,_______   ,_______   ,_______   ,        _______   ,_______   ,_______   ,_______   ,_______   ,_______   ,
 _______  ,_______   ,_______   ,_______   ,_______   ,_______   ,        KC_PSCR   ,KC_F7     ,KC_F8     ,KC_F9     ,KC_F12    ,_______   ,
 _______  ,KC_LALT   ,KC_LGUI   ,KC_LCTL   ,KC_LSFT   ,_______   ,        KC_CAPS   ,KC_F4     ,KC_F5     ,KC_F6     ,KC_F11    ,_______   ,
-_______  ,_______   ,_______   ,_______   ,_______   ,_______   ,LRB,RRB,CW_TOGG   ,KC_F1     ,KC_F2     ,KC_F3     ,KC_F10    ,_______   ,
-          _______   ,_______   ,_______   ,_______   ,_______   ,        SKC_MINUS ,LSFT(KC_0),_______   ,_______   ,_______
+_______  ,_______   ,_______   ,_______   ,_______   ,_______   ,LRB,RRB,_______   ,KC_F1     ,KC_F2     ,KC_F3     ,KC_F10    ,_______   ,
+          _______   ,_______   ,_______   ,_______   ,_______   ,        _______   ,_______   ,_______   ,_______   ,_______
 ),
 [_BUTTON] = LAYOUT(
 _______  ,_______   ,_______   ,_______   ,_______   ,_______   ,        _______   ,_______   ,_______   ,_______   ,_______   ,_______   ,
@@ -108,6 +110,13 @@ _______  ,_______   ,_______   ,_______   ,_______   ,_______   ,        _______
 _______  ,BTN_UNDO  ,BTN_CUT   ,BTN_COPY  ,BTN_PASTE ,BTN_REDO  ,        BTN_REDO  ,BTN_PASTE ,BTN_COPY  ,BTN_CUT   ,BTN_UNDO  ,_______   ,
 _______  ,BTN_UNDO  ,BTN_CUT   ,BTN_COPY  ,BTN_PASTE ,BTN_REDO  ,LRB,RRB,BTN_REDO  ,BTN_PASTE ,BTN_COPY  ,BTN_CUT   ,BTN_UNDO  ,_______   ,
           _______   ,_______   ,_______   ,_______   ,_______   ,        _______   ,_______   ,_______   ,_______   ,_______
+),
+[_GAME] = LAYOUT(
+KC_ESC   ,KC_T      ,KC_1      ,KC_2      ,KC_3      ,KC_4      ,        KC_5      ,KC_6      ,KC_7      ,_______   ,_______   ,TG(_GAME) ,
+KC_H     ,KC_TAB    ,KC_Q      ,KC_W      ,KC_E      ,KC_R      ,        _______   ,_______   ,_______   ,_______   ,_______   ,_______   ,
+KC_B     ,KC_LSFT   ,KC_A      ,KC_S      ,KC_D      ,KC_F      ,        _______   ,KC_LSFT   ,KC_LCTL   ,KC_LGUI   ,KC_LALT   ,_______   ,
+KC_M     ,KC_LCTL   ,KC_Z      ,KC_X      ,KC_G      ,KC_V      ,LRB,RRB,_______   ,_______   ,_______   ,_______   ,_______   ,_______   ,
+          KC_F2     ,KC_F1     ,KC_LCTL   ,KC_SPC    ,KC_C      ,        KC_SPC    ,KC_SPC    ,KC_SPC    ,KC_SPC    ,KC_SPC
 ),
 };
 
@@ -142,6 +151,7 @@ static void render_status(void) {
         case _SYM:      oled_write_P(PSTR("Sym\n"),    false); break;
         case _FUN:      oled_write_P(PSTR("Fun\n"),    false); break;
         case _BUTTON:   oled_write_P(PSTR("Btn\n"),    false); break;
+        case _GAME:     oled_write_P(PSTR("Game\n"),   false); break;
         default:        oled_write_P(PSTR("????\n"),   false); break;
     }
     oled_write_P(PSTR("\n\n"), false);
